@@ -1,25 +1,25 @@
 media:
-  input: assets/images/favourite
-  output: assets/images/favourite
+  input: assets/images/projects
+  output: assets/images/projects
 
 content:
-  - name: favourite
-    label: Favourite & Notes
+  - name: projects
+    label: Projects & Lab Notes
     type: file
-    path: notes.json
+    path: projects.json
     fields:
       - name: items
-        label: Danh sách bài viết / Sở thích
+        label: Danh sách dự án
         type: object
         list: true
         fields:
           - name: title
-            label: Tiêu đề
+            label: Tên dự án / Bài thực hành
             type: string
             required: true
           - name: image
-            label: Hình ảnh minh họa
+            label: Ảnh kết quả / Biểu đồ / Sơ đồ mạch
             type: image
           - name: description
-            label: Nội dung ghi chú (Xuống dòng bằng Enter bình thường)
+            label: Mô tả chi tiết (Nhấn Enter để xuống dòng)
             type: text
