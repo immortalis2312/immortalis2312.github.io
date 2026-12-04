@@ -1,0 +1,25 @@
+media:
+  input: assets/images/favourite
+  output: assets/images/favourite
+
+content:
+  - name: favourite
+    label: Favourite & Notes
+    type: file
+    path: notes.json
+    fields:
+      - name: items
+        label: Danh sách bài viết / Sở thích
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Tiêu đề
+            type: string
+            required: true
+          - name: image
+            label: Hình ảnh minh họa
+            type: image
+          - name: description
+            label: Nội dung ghi chú (Xuống dòng bằng Enter bình thường)
+            type: text
