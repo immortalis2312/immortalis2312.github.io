@@ -85,6 +85,8 @@
 			                    <li class="smooth-menu"><a href="#profiles">profile</a></li>
 			                    <li class="smooth-menu"><a href="#portfolio">portfolio</a></li>
 								<li class="smooth-menu"><a href="#favourite">favourite</a></li>
+								<li class="smooth-menu"><a href="#projects">projects</a></li>
+								<li class="smooth-menu"><a href="#dailylife">daily life</a></li>
 			                    <li class="smooth-menu"><a href="#contact">contact me</a></li>
 			                </ul><!--/.nav -->
 			            </div><!-- /.navbar-collapse -->
@@ -643,7 +645,7 @@
 
 		</section>-->
 
-				<!--favourite start -->
+		<!--favourite start -->
 		<section id="favourite" class="about">
 			<div class="section-heading text-center">
 				<h2>favourite &amp; random notes</h2>
@@ -732,6 +734,19 @@
 			</div><!--/.container-->
 		</section><!--/.favourite-->
 		<!--favourite end -->
+
+		<!--projects start -->
+		<section id="projects" class="about">
+			<div class="section-heading text-center">
+				<h2>projects & lab notes</h2>
+			</div>
+			<div class="container">
+				<div class="about-content" id="projects-container">
+					<!-- Các dự án từ Pages CMS sẽ tự động hiển thị tại đây -->
+				</div>
+			</div>
+		</section>
+		<!--projects end -->
 
 		<!--contact start -->
 		<section id="contact" class="contact">
@@ -873,6 +888,35 @@
         <!--Custom JS-->
         <script src="assets/js/custom.js"></script>
         
+		<script>
+		fetch('projects.json')
+		.then(res => res.json())
+		.then(data => {
+			const container = document.getElementById('projects-container');
+			if (!data || !data.items) return;
+
+			data.items.forEach((item, index) => {
+			const isEven = index % 2 === 1;
+			const textColClass = isEven ? 'col-sm-6 col-sm-push-6' : 'col-sm-6';
+			const imgColClass = isEven ? 'col-sm-6 col-sm-pull-6' : 'col-sm-6';
+			const formattedText = (item.description || '').replace(/\n/g, '<br>');
+
+			container.innerHTML += `
+				<div class="row" style="margin-bottom: 50px; display: flex; align-items: center; flex-wrap: wrap;">
+				<div class="${textColClass}">
+					<div class="single-about-txt">
+					<h3>${item.title}</h3>
+					<p style="line-height: 1.9;">${formattedText}</p>
+					</div>
+				</div>
+				<div class="${imgColClass}">
+					<img src="${item.image}" alt="${item.title}" style="width: 100%; height: 260px; object-fit: cover; border-radius: 6px;">
+				</div>
+				</div>`;
+			});
+		})
+		.catch(err => console.error('Lỗi tải projects.json:', err));
+		</script>		
     </body>
 	
 </html>
