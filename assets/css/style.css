@@ -368,10 +368,8 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
 
 /*-------------------------------------
         6.  Skills
---------------------------------------*/
-.skills {
-    
-}
+--------------------------------------
+.skills {}*/
 .skill-content{padding: 50px 0 80px;}
 .single-skill-content{padding-top: 100px;}
 .section-heading h2 {
@@ -781,9 +779,7 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
 /*.contact-add-info */
 
 /*hm-foot-icon*/
-.hm-foot-icon {
-   
-}
+/*.hm-foot-icon {}*/
 .hm-foot-icon ul li{float:left;}
 .hm-foot-icon ul li>a {
     color: #636a82;
@@ -851,5 +847,35 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
 @keyframes example {
     0%   {bottom:0px;}
     100%  {bottom:7px;}
+}
+
+/* Sticky Footer dùng chung cho cả GitHub Pages và Blogspot */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Đẩy footer xuống đáy trên cả 2 trang */
+.blog-feed-section,
+section#contact {
+  flex: 1 0 auto;
+}
+
+/* Thu mỏng footer sát đáy vài milimet */
+#footer-copyright {
+  flex-shrink: 0;
+  padding: 6px 0 !important;
+}
+#footer-copyright p,
+.hm-footer-copyright p {
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  line-height: 1.4 !important;
+  font-size: 13px;
 }
 /*========================Thank you=================
