@@ -53,35 +53,31 @@
 		<meta name="robots" content="noindex, nofollow">
 
 		<style>
-		/* 1. Thu mỏng chiều cao thanh navigation bar */
+		/* Thu mỏng chiều cao thanh navigation bar */
 		nav.navbar.bootsnav ul.nav > li > a {
-			padding: 18px 15px !important; /* Mặc định của Browny là 35px, giảm xuống 18px cho gọn */
+			padding: 16px 15px !important;
 			font-size: 14px !important;
 		}
-		nav.navbar.bootsnav .navbar-brand {
-			padding: 15px 15px !important;
-			height: auto !important;
-			font-size: 18px !important;
-		}
 
-		/* 2. Dàn đều các mục menu trên màn hình máy tính (từ 992px trở lên) */
+		/* Dàn đều 100% chiều ngang trên màn hình máy tính */
 		@media (min-width: 992px) {
 			#navbar-menu {
 			display: flex !important;
-			justify-content: flex-end; /* Hoặc đổi thành 'center' nếu muốn toàn bộ menu nằm giữa */
-			flex: 1;
+			justify-content: center;
+			width: 100% !important;
 			}
 			nav.navbar.bootsnav ul.navbar-right {
 			display: flex !important;
-			justify-content: space-between; /* Dàn đều khoảng cách giữa các mục */
-			width: 100%; /* Tăng lên 85% hoặc 90% nếu muốn các mục trải rộng hơn nữa */
+			justify-content: space-between; /* Dàn đều từ mép trái sang mép phải */
+			width: 90%; /* Chỉnh thành 100% nếu muốn sát 2 mép khung, hoặc 80% cho gọn vào giữa */
 			float: none !important;
+			margin: 0 auto !important;
 			}
 			nav.navbar.bootsnav ul.navbar-right > li {
 			float: none !important;
 			}
 		}
-		</style>		
+		</style>
     </head>
 	
 	<body>
